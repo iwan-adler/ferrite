@@ -1,0 +1,21 @@
+
+19. Printing statistics.
+
+=== $paramod$9a1ea311cefa31e713e1584c3f8140eaa0234378\ferrite_gpu ===
+
+   Number of wires:              16864
+   Number of wire bits:          21704
+   Number of public wires:         173
+   Number of public wire bits:    3959
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              17690
+     $_DFFE_PP_                    311
+     $_DFF_P_                        1
+     $_SDFFCE_PP0P_                  4
+     $_SDFFE_PP0P_                 273
+     $_SDFF_PP0_                     2
+     $lut                        17079
+     $mem_v2                        20
+

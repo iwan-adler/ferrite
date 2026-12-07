@@ -1,0 +1,113 @@
+{
+ "latency_hiding": [
+  {
+   "warps": 1,
+   "cycles": 128001,
+   "mem_tx": 4096,
+   "speedup": 1.0
+  },
+  {
+   "warps": 2,
+   "cycles": 74753,
+   "mem_tx": 4096,
+   "speedup": 1.712319238023892
+  },
+  {
+   "warps": 4,
+   "cycles": 48129,
+   "mem_tx": 4096,
+   "speedup": 2.659539986286854
+  },
+  {
+   "warps": 8,
+   "cycles": 34817,
+   "mem_tx": 4096,
+   "speedup": 3.676393715713588
+  }
+ ],
+ "coalescing": [
+  {
+   "stride": 1,
+   "cycles": 34817,
+   "mem_tx": 4096,
+   "load_tx_per_warp": 2
+  },
+  {
+   "stride": 2,
+   "cycles": 40449,
+   "mem_tx": 6144,
+   "load_tx_per_warp": 4
+  },
+  {
+   "stride": 4,
+   "cycles": 52097,
+   "mem_tx": 10240,
+   "load_tx_per_warp": 8
+  },
+  {
+   "stride": 8,
+   "cycles": 52097,
+   "mem_tx": 10240,
+   "load_tx_per_warp": 8
+  }
+ ],
+ "matmul64": [
+  {
+   "kernel": "naive",
+   "cycles": 127828,
+   "mem_tx": 99328,
+   "smem_cycles": 0
+  },
+  {
+   "kernel": "tiled",
+   "cycles": 87092,
+   "mem_tx": 17408,
+   "smem_cycles": 73728
+  }
+ ],
+ "mandelbrot_scaling": [
+  {
+   "cores": 1,
+   "cycles": 616597,
+   "ipc": 0.99,
+   "simt_efficiency": 0.849,
+   "divergent_branches": 1242,
+   "speedup": 1.0
+  },
+  {
+   "cores": 2,
+   "cycles": 313078,
+   "ipc": 1.96,
+   "simt_efficiency": 0.849,
+   "divergent_branches": 1242,
+   "speedup": 1.97
+  },
+  {
+   "cores": 4,
+   "cycles": 159852,
+   "ipc": 3.83,
+   "simt_efficiency": 0.849,
+   "divergent_branches": 1242,
+   "speedup": 3.86
+  },
+  {
+   "cores": 8,
+   "cycles": 83027,
+   "ipc": 7.37,
+   "simt_efficiency": 0.849,
+   "divergent_branches": 1242,
+   "speedup": 7.43
+  }
+ ],
+ "reduce20000": {
+  "cycles": 7697,
+  "mem_tx": 5008
+ },
+ "render": {
+  "size": "512x256",
+  "max_iter": 256,
+  "cycles": 5328431,
+  "simt_efficiency": 0.93,
+  "ipc": 3.98
+ }
+}
