@@ -175,6 +175,11 @@ per core:
 
 SIMT efficiency (the share of lanes doing useful work) is 85 % on this image.
 
+**Synthesis.** The RTL synthesizes with Yosys (`synth/synth.ys`). A small
+configuration (1 core, 2 warps × 4 lanes) maps to about 17,100 six-input LUTs
+and 590 flip-flops, plus 20 memory blocks for the register files, shared-memory
+banks and instruction memory (`synth/report.txt`).
+
 
 ## Layout
 
@@ -203,6 +208,5 @@ Requires Verilator (5.x), Python 3 with NumPy, and Matplotlib for the figures.
 * **No caches.** Every global access goes to DRAM, and the whole GPU shares a
   single port that moves one 128-bit line per cycle.
 * **One block per core at a time**, so barriers and shared memory are per core.
-* Simulated only. The RTL sticks to synthesizable Verilog-2005 and passes
-  Verilator lint, but it has not been synthesized or run on an FPGA, so there
-  are no area or clock-speed numbers yet.
+* Simulated only, never run on an FPGA. No timing analysis was done; with
+  the single-cycle datapath the clock would be slow.

@@ -1,0 +1,14 @@
+# Logic synthesis to generic 6-input LUTs with Yosys. Register files, shared
+# memory and instruction memory stay as memory blocks (block RAM on an FPGA).
+# Small configuration (1 core, 2 warps x 4 lanes) to keep the run short.
+#   yosys -q synth/synth.ys    -> synth/report.txt
+read_verilog -Irtl rtl/ferrite_alu.v rtl/ferrite_core.v rtl/ferrite_gpu.v
+chparam -set CORES 1 -set WARPS 2 -set LANES 4 -set SMEM_WORDS 256 ferrite_gpu
+hierarchy -top ferrite_gpu
+proc; flatten; opt -full
+memory -nomap; opt -full
+wreduce; alumacc; share; opt -full
+techmap; opt -fast
+abc -fast -lut 6
+opt_clean
+tee -o synth/report.txt stat
