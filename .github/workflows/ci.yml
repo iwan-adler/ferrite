@@ -1,0 +1,14 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y verilator
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy pytest
+      - run: verilator --lint-only -Wno-WIDTH -Wno-UNUSEDSIGNAL -Irtl rtl/ferrite_gpu.v rtl/ferrite_core.v rtl/ferrite_alu.v --top-module ferrite_gpu
+      - run: python -m pytest -q tests
+      - run: python tests/test_fuzz.py 300 1000
